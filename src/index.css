@@ -1,0 +1,220 @@
+@import "tailwindcss";
+
+:root {
+
+
+    --font-inter: 'Inter', sans-serif;
+    --font-jakarta: 'Plus Jakarta Sans', sans-serif;
+
+
+    /* LIGHT MODE: Crisp & Premium */
+    --background: #FAFAFA;
+    --foreground: #18181B;
+
+    --card: #FFFFFF;
+    --card-foreground: #18181B;
+
+    --popover: #FFFFFF;
+    --popover-foreground: #18181B;
+
+    /* BRAND ORANGE applied here */
+    --primary: #F97316;
+    --primary-foreground: #FFFFFF;
+
+    --secondary: #F4F4F5;
+    --secondary-foreground: #18181B;
+
+    --muted: #E5E7EB;
+    --muted-foreground: #6B7280;
+
+    --accent: #F4F4F5;
+    --accent-foreground: #18181B;
+
+    --destructive: #EF4444;
+    --destructive-foreground: #FAFAFA;
+
+    --border: #E4E4E7;
+    --input: #E4E4E7;
+    --ring: #F97316;
+    /* Brand Orange for focus rings */
+
+    --radius: 0.5rem;
+}
+
+.dark {
+    /* DARK MODE: Deep & Rich */
+    --background: #09090B;
+    --foreground: #FAFAFA;
+
+    --card: #18181B;
+    --card-foreground: #FAFAFA;
+
+    --popover: #18181B;
+    --popover-foreground: #FAFAFA;
+
+    /* BRAND ORANGE applied here */
+    --primary: #F97316;
+    --primary-foreground: #FFFFFF;
+
+    --secondary: #27272A;
+    --secondary-foreground: #FAFAFA;
+
+    --muted: #27272A;
+    --muted-foreground: #A1A1AA;
+
+    --accent: #27272A;
+    --accent-foreground: #FAFAFA;
+
+    --destructive: #7F1D1D;
+    --destructive-foreground: #FAFAFA;
+
+    --border: #27272A;
+    --input: #27272A;
+    --ring: #F97316;
+    /* Brand Orange for focus rings */
+}
+
+@theme inline {
+    /* Map CSS variables to Tailwind Utilities */
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+
+    --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
+
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+
+    --radius-sm: calc(var(--radius) - 4px);
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-lg: var(--radius);
+
+    /* Animations */
+    --animate-drop-bounce: drop-bounce 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    --animate-expand-fill: expand-fill 0.6s cubic-bezier(0.5, 0, 0.9, 1) forwards;
+    --animate-fade-up-delay: fade-up 0.5s ease-out 0.4s forwards;
+    --animate-shake: shake 0.4s ease-in-out;
+
+    @keyframes drop-bounce {
+        0% {
+            transform: translateY(-100vh) scale(0.5);
+            opacity: 0;
+        }
+
+        60% {
+            transform: translateY(0) scale(1.1);
+            opacity: 1;
+        }
+
+        80% {
+            transform: translateY(-10px) scale(0.95);
+        }
+
+        100% {
+            transform: translateY(0) scale(1);
+        }
+    }
+
+    @keyframes expand-fill {
+        0% {
+            transform: scale(1);
+            border-radius: 50%;
+        }
+
+        100% {
+            transform: scale(150);
+            border-radius: 0%;
+        }
+    }
+
+    @keyframes fade-up {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes shake {
+
+        0%,
+        100% {
+            transform: translateX(0);
+        }
+
+        15% {
+            transform: translateX(-10px);
+        }
+
+        30% {
+            transform: translateX(10px);
+        }
+
+        45% {
+            transform: translateX(-10px);
+        }
+
+        60% {
+            transform: translateX(10px);
+        }
+
+        75% {
+            transform: translateX(0);
+        }
+    }
+}
+
+/* --- CUSTOM SHIMMER CLASS --- */
+.skeleton-shimmer {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--muted);
+}
+
+/* The moving shine effect */
+.skeleton-shimmer::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background-image: linear-gradient(90deg,
+            transparent 0%,
+            rgba(255, 255, 255, 0.1) 50%,
+            transparent 100%);
+    animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-inter);
+}
